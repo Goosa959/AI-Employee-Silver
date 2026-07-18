@@ -1,0 +1,21 @@
+// Dani's chrome-devtools MCP server config (Scenario 5).
+// No credentials — safe to commit. Restore with:
+//   openclaw mcp set chrome-devtools '<the object below>'
+// Windows note: npx must be wrapped via "cmd.exe /c" — a bare "npx" or
+// "npx.cmd" command fails to spawn (ENOENT / EINVAL) because Node's
+// child_process.spawn() can't run a .cmd shim directly on Windows.
+// --executablePath points at Microsoft Edge (Chromium-based) since this
+// machine has no Chrome install; swap the path if the target machine differs.
+{
+  command: "cmd.exe",
+  args: [
+    "/c",
+    "npx",
+    "-y",
+    "chrome-devtools-mcp@latest",
+    "--headless",
+    "--isolated",
+    "--executablePath",
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  ],
+}
